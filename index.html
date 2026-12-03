@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popcorn Gratuit – Le ciné gratuit… et légal</title>
+<meta name="description" content="Tous les films et séries à regarder gratuitement et légalement en France : Arte.tv, france.tv, TF1+, M6+, Pluto TV… Mis à jour chaque jour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF4E4; --ink:#3B2A33; --muted:#8A7380;
+    --corn:#FFD447; --cherry:#FF5E73; --sky:#6CC4FF; --mint:#78DDB0; --lilac:#B79BFF; --peach:#FFA867;
+    --r:28px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Fredoka",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;
+    background-image:radial-gradient(circle at 12% 8%,#FFE7C2 0 140px,transparent 141px),
+                     radial-gradient(circle at 92% 30%,#FFE1E6 0 180px,transparent 181px),
+                     radial-gradient(circle at 6% 70%,#E2F3FF 0 160px,transparent 161px);
+    background-attachment:fixed}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ---------- effet pâte à modeler ---------- */
+  .clay{background:var(--c,#fff);border-radius:var(--r);
+    box-shadow:0 10px 22px -6px rgba(59,42,51,.25),
+               inset 0 -7px 12px rgba(0,0,0,.13),
+               inset 0 7px 12px rgba(255,255,255,.65)}
+  .press{cursor:pointer;transition:transform .15s cubic-bezier(.3,1.6,.5,1),box-shadow .15s}
+  .press:hover{transform:translateY(-3px) rotate(-.6deg)}
+  .press:active{transform:scale(.93,.88) translateY(3px);
+    box-shadow:0 3px 8px -4px rgba(59,42,51,.3),inset 0 -3px 8px rgba(0,0,0,.15),inset 0 4px 8px rgba(255,255,255,.5)}
+
+  .demo{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:7px 12px}
+
+  /* ---------- en-tête ---------- */
+  header{padding:22px 0}
+  .bar{display:flex;align-items:center;gap:18px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:26px;letter-spacing:-.5px}
+  .logo svg{width:46px;height:46px}
+  .logo b{color:var(--cherry)}
+  nav{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+  nav a{--c:#fff;padding:10px 18px;font-weight:500;font-size:16px;--r:999px}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding:26px 0 40px}
+  .pill{display:inline-flex;align-items:center;gap:8px;--c:var(--mint);--r:999px;padding:8px 16px;font-weight:600;font-size:15px}
+  .dot{width:10px;height:10px;border-radius:50%;background:#1E9E64;box-shadow:0 0 0 4px rgba(30,158,100,.25);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(30,158,100,0)}}
+  h1{font-size:clamp(44px,6vw,76px);line-height:1;margin:18px 0 14px;letter-spacing:-1.5px;font-weight:700}
+  h1 span{color:var(--cherry);display:inline-block;transform:rotate(-2deg)}
+  .lead{font-size:20px;color:var(--muted);max-width:540px}
+  .search{--c:#fff;--r:999px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 24px;margin-top:26px;max-width:560px}
+  .search input{flex:1;border:0;outline:0;background:transparent;font:500 18px "Fredoka",sans-serif;color:var(--ink);min-width:0}
+  .search button{--c:var(--corn);--r:999px;border:0;font:600 17px "Fredoka",sans-serif;color:var(--ink);padding:13px 24px}
+  .stats{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+  .stat{--r:22px;padding:12px 18px;font-size:14px;color:var(--muted)}
+  .stat strong{display:block;font-size:24px;color:var(--ink)}
+  .mascot{display:flex;justify-content:center}
+  .mascot svg{width:min(380px,90%);height:auto;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 22px 18px rgba(59,42,51,.22))}
+  @keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+
+  /* ---------- filtres ---------- */
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:46px 0 18px;flex-wrap:wrap}
+  h2{font-size:34px;letter-spacing:-.6px}
+  h2 small{display:block;font-size:16px;color:var(--muted);font-weight:400;letter-spacing:0}
+  .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{--c:#fff;--r:999px;border:0;padding:10px 18px;font:500 16px "Fredoka",sans-serif;color:var(--ink)}
+  .chip.on{--c:var(--ink);color:#fff}
+
+  /* ---------- cartes ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+  .card{--c:#fff;padding:12px;display:flex;flex-direction:column}
+  .poster{--r:20px;aspect-ratio:3/4;display:grid;place-items:center;position:relative;overflow:hidden}
+  .poster .blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);
+    box-shadow:inset 0 -6px 10px rgba(0,0,0,.08),inset 0 6px 10px rgba(255,255,255,.5)}
+  .poster .emo{font-size:76px;position:relative;filter:drop-shadow(0 8px 6px rgba(0,0,0,.18))}
+  .tag{position:absolute;top:10px;left:10px;--c:#fff;--r:999px;font-size:13px;font-weight:600;padding:4px 11px}
+  .leaving{position:absolute;bottom:10px;right:10px;--c:var(--cherry);--r:999px;color:#fff;font-size:13px;font-weight:600;padding:4px 11px}
+  .card h3{font-size:19px;margin:12px 4px 2px;line-height:1.15}
+  .meta{font-size:14px;color:var(--muted);margin:0 4px 12px}
+  .watch{margin-top:auto;--c:var(--corn);--r:16px;border:0;padding:11px;font:600 15px "Fredoka",sans-serif;color:var(--ink);text-align:center}
+  .empty{display:none;text-align:center;color:var(--muted);font-size:18px;padding:30px}
+
+  /* ---------- plateformes ---------- */
+  .plats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+  .plat{padding:20px 22px;display:flex;gap:16px;align-items:flex-start}
+  .plat .ico{--r:18px;width:58px;height:58px;flex:none;display:grid;place-items:center;font-size:28px}
+  .plat h3{font-size:21px}
+  .plat p{font-size:14.5px;color:var(--muted)}
+  .badges{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .badge{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#F3E9DC}
+
+  /* ---------- bas de page ---------- */
+  .legal{--c:var(--sky);margin:56px 0 30px;padding:30px 34px;display:flex;gap:24px;align-items:center}
+  .legal .big{font-size:64px}
+  .legal h2{font-size:28px}
+  .legal p{font-size:17px;max-width:760px}
+  footer{padding:20px 0 46px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* ---------- données réelles ---------- */
+  .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+  .poster .tag,.poster .rate{z-index:1}
+  .rate{position:absolute;bottom:10px;right:10px;--c:var(--corn);--r:999px;font-size:13px;font-weight:700;padding:4px 10px}
+  .count{font-size:16px;color:var(--muted)}
+  .more{display:block;margin:26px auto 0;--c:#fff;--r:999px;border:0;padding:14px 30px;font:600 17px "Fredoka",sans-serif;color:var(--ink)}
+  .nodata-msg{display:none;--c:var(--corn);padding:34px;text-align:center;font-size:19px;margin-top:20px}
+  .nodata .nodata-msg{display:block}
+  .nodata .needs-data{display:none}
+  .credits{font-size:12.5px;max-width:640px}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr}
+    .mascot{order:-1}.mascot svg{width:220px}
+    nav{display:none}
+    .legal{flex-direction:column;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+
+<header class="wrap">
+  <div class="bar">
+    <a class="logo" href="#"><svg viewBox="0 0 100 100"><use href="#mini"/></svg>Popcorn<b>Gratuit</b></a>
+    <nav>
+      <a class="clay press" href="#nouveau">Cette semaine</a>
+      <a class="clay press" href="#catalogue">Catalogue</a>
+      <a class="clay press" href="#plateformes">Plateformes</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="clay pill"><i class="dot"></i><span id="updated">Chargement…</span></span>
+      <h1>Le ciné gratuit…<br><span>et légal.</span></h1>
+      <p class="lead">Films, séries et documentaires à regarder gratuitement sur les plateformes officielles. On fait le tri, toi tu choisis ton film.</p>
+      <form class="clay search" onsubmit="event.preventDefault();document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">
+        <span style="font-size:22px">🔎</span>
+        <input id="q" placeholder="Un film, un genre, une plateforme…" autocomplete="off">
+        <button class="clay press" type="submit">Chercher</button>
+      </form>
+      <div class="stats">
+        <div class="clay stat"><strong id="nb">0</strong>titres gratuits</div>
+        <div class="clay stat"><strong id="nbplat">0</strong>plateformes légales</div>
+        <div class="clay stat"><strong>0 €</strong>pour toujours</div>
+      </div>
+    </div>
+    <div class="mascot" aria-hidden="true">
+      <svg viewBox="0 0 300 330">
+        <defs>
+          <radialGradient id="puff" cx="38%" cy="32%" r="70%">
+            <stop offset="0" stop-color="#FFFDF5"/><stop offset=".55" stop-color="#FFF1C9"/><stop offset="1" stop-color="#F2CE7A"/>
+          </radialGradient>
+          <radialGradient id="butter" cx="40%" cy="30%" r="70%">
+            <stop offset="0" stop-color="#FFF3A8"/><stop offset="1" stop-color="#F5B82E"/>
+          </radialGradient>
+          <linearGradient id="red" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#FF7B8C"/><stop offset="1" stop-color="#E5405A"/>
+          </linearGradient>
+          <linearGradient id="white" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFE3E6"/>
+          </linearGradient>
+          <clipPath id="bucket"><path d="M58 128 L242 128 L218 312 Q150 326 82 312 Z"/></clipPath>
+          <g id="mini">
+            <circle cx="32" cy="34" r="17" fill="url(#puff)"/><circle cx="52" cy="26" r="19" fill="url(#butter)"/>
+            <circle cx="70" cy="36" r="16" fill="url(#puff)"/>
+            <path d="M16 44 H84 L74 94 Q50 100 26 94 Z" fill="url(#red)"/>
+            <path d="M40 44 H60 L57 97 Q50 98 43 97 Z" fill="url(#white)"/>
+            <circle cx="40" cy="64" r="4" fill="#3B2A33"/><circle cx="60" cy="64" r="4" fill="#3B2A33"/>
+            <path d="M42 74 Q50 81 58 74" stroke="#3B2A33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </defs>
+        <!-- pop-corn -->
+        <circle cx="92" cy="112" r="38" fill="url(#puff)"/>
+        <circle cx="150" cy="86" r="46" fill="url(#butter)"/>
+        <circle cx="208" cy="110" r="40" fill="url(#puff)"/>
+        <circle cx="120" cy="70" r="30" fill="url(#puff)"/>
+        <circle cx="186" cy="66" r="28" fill="url(#puff)"/>
+        <circle cx="70" cy="130" r="24" fill="url(#butter)"/>
+        <circle cx="232" cy="132" r="24" fill="url(#puff)"/>
+        <circle cx="236" cy="44" r="16" fill="url(#butter)"/>
+        <!-- seau -->
+        <path d="M58 128 L242 128 L218 312 Q150 326 82 312 Z" fill="url(#red)"/>
+        <g clip-path="url(#bucket)">
+          <rect x="88" y="120" width="34" height="210" fill="url(#white)" transform="skewX(-4)"/>
+          <rect x="166" y="120" width="34" height="210" fill="url(#white)" transform="skewX(4)"/>
+          <ellipse cx="150" cy="300" rx="120" ry="30" fill="rgba(0,0,0,.08)"/>
+        </g>
+        <rect x="50" y="120" width="200" height="22" rx="11" fill="url(#white)"/>
+        <!-- visage -->
+        <ellipse cx="120" cy="206" rx="13" ry="16" fill="#3B2A33"/><ellipse cx="180" cy="206" rx="13" ry="16" fill="#3B2A33"/>
+        <circle cx="124" cy="200" r="5" fill="#fff"/><circle cx="184" cy="200" r="5" fill="#fff"/>
+        <ellipse cx="98" cy="236" rx="14" ry="9" fill="#FFB3BF"/><ellipse cx="202" cy="236" rx="14" ry="9" fill="#FFB3BF"/>
+        <path d="M128 238 Q150 262 172 238" stroke="#3B2A33" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="clay nodata-msg">🍿 Le catalogue est en cours de préparation : reviens dans quelques minutes !</div>
+
+  <div class="needs-data">
+    <div class="section-head" id="nouveau">
+      <h2 id="new-title">Nouveau cette semaine</h2>
+    </div>
+    <div class="grid" id="new"></div>
+
+    <div class="section-head">
+      <h2>Les mieux notés<small>Les pépites gratuites préférées du public</small></h2>
+    </div>
+    <div class="grid" id="top"></div>
+
+    <div class="section-head" id="catalogue">
+      <h2>Tout le catalogue<small id="count"></small></h2>
+      <div class="chips" id="chips">
+        <button class="clay chip press on" data-t="tout">Tout</button>
+        <button class="clay chip press" data-t="film">Films</button>
+        <button class="clay chip press" data-t="serie">Séries</button>
+        <button class="clay chip press" data-t="doc">Docs</button>
+        <button class="clay chip press" data-t="anim">Animation</button>
+      </div>
+    </div>
+    <div class="grid" id="all"></div>
+    <p class="empty" id="empty">Aucun titre ne correspond… essaie un autre mot ! 🍿</p>
+    <button class="clay more press" id="more">Voir plus de titres</button>
+
+    <div class="section-head" id="plateformes">
+      <h2>Les plateformes gratuites et légales<small>Classées par nombre de titres gratuits</small></h2>
+    </div>
+    <div class="plats" id="plats"></div>
+  </div>
+
+  <section class="clay legal">
+    <div class="big">🛡️</div>
+    <div>
+      <h2>100 % légal, 0 % arnaque</h2>
+      <p>Pas de sites pirates, pas de pop-ups douteux, pas de virus. On ne liste que des plateformes officielles, qui rémunèrent les créateurs des films que tu regardes.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Popcorn Gratuit · Catalogue mis à jour automatiquement chaque jour</span>
+  <span class="credits">Données de films fournies par TMDB et disponibilités par JustWatch. Ce site utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
